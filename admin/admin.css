@@ -1,0 +1,56 @@
+/* Promissory admin screens. */
+.prom [hidden] { display: none !important; }
+.prom .num { text-align: right; white-space: nowrap; }
+.prom-back { margin: 8px 0 0; }
+.prom-badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #f0f0f1; color: #50575e; vertical-align: middle; margin-left: 6px; }
+.prom-badge.is-active { background: #e6f4ea; color: #00753a; }
+.prom-badge.is-draft { background: #fcf0d0; color: #7a5300; }
+.prom-badge.is-paid { background: #e5f0fa; color: #135e96; }
+.prom-badge.is-late { background: #fbe0e0; color: #b32d2e; margin-left: 0; }
+.prom-badge.is-due { background: #fcf0d0; color: #7a5300; margin-left: 0; }
+.prom-list td:first-child { width: 26%; }
+
+.prom-cards { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.prom-card { background: #fff; border: 1px solid #dcdcde; border-radius: 4px; padding: 10px 14px; min-width: 150px; }
+.prom-card span { display: block; color: #50575e; font-size: 12px; }
+.prom-card strong { display: block; font-size: 20px; line-height: 1.4; }
+.prom-card em { display: block; font-style: normal; color: #50575e; font-size: 12px; }
+.prom-card.is-late { border-color: #d63638; background: #fcf0f1; }
+.prom-card.is-late strong { color: #b32d2e; }
+.prom-card.is-due { border-color: #dba617; background: #fcf9e8; }
+
+.prom-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 1100px) { .prom-cols { grid-template-columns: 1fr; } }
+.prom-panel { background: #fff; border: 1px solid #dcdcde; border-radius: 4px; padding: 4px 16px 12px; margin: 0 0 16px; }
+.prom-panel h2 { font-size: 15px; margin: 12px 0 8px; }
+.prom-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.prom-dl dt { color: #50575e; }
+.prom-dl dd { margin: 0; }
+.prom-warn { color: #b32d2e; }
+
+.prom-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.prom-money { width: 10em; text-align: right; }
+.prom-notify { color: #1d2327; }
+.prom-danger { color: #b32d2e !important; }
+.prom-inline { display: inline; }
+
+.prom-sched-admin td, .prom-sched-admin th { padding: 6px 8px; }
+.prom-sched-admin tr.is-advance td { background: #f6fbf7; }
+.prom-sched-admin tr.is-payment td { background: #f5f9fd; }
+.prom-sched-admin tr.is-year_end td, .prom-sched-admin tr.is-due_year_end td, .prom-sched-admin tr.is-due td { background: #f6f7f7; color: #50575e; }
+.prom-sched-admin tr.is-capitalized td { background: #fcf9e8; }
+.prom-actions { white-space: nowrap; }
+
+.prom-files { margin: 0 0 12px; }
+.prom-files li { margin: 0 0 6px; }
+.prom-files small { color: #50575e; margin: 0 8px; }
+.prom-log { margin: 0; max-height: 360px; overflow: auto; }
+.prom-log li { margin: 0 0 8px; }
+.prom-log-when { color: #50575e; font-size: 12px; margin-right: 6px; }
+.prom-log-kind { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 3px; background: #f0f0f1; margin-right: 4px; }
+.prom-log-kind.is-email, .prom-log-kind.is-reminder, .prom-log-kind.is-statement { background: #e5f0fa; color: #135e96; }
+
+.prom-afr td, .prom-afr th { padding: 5px 6px; }
+.prom-afr .prom-afr-term { text-align: center; border-left: 1px solid #dcdcde; }
+.prom-afr td.is-mid { background: #f6fbf7; }
+.prom-signers td { vertical-align: top; }

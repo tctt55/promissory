@@ -34,10 +34,18 @@ if ( is_readable( PROM_PATH . 'vendor/plugin-update-checker/plugin-update-checke
 	$prom_update_checker->getVcsApi()->enableReleaseAssets( '/promissory.*\.zip($|[?&#])/i' );
 }
 
-require_once PROM_PATH . 'includes/install.php'; // Tables and upgrades.
+require_once PROM_PATH . 'includes/install.php';  // Tables and upgrades.
+require_once PROM_PATH . 'includes/data.php';     // Parties, notes, entries, log, settings.
+require_once PROM_PATH . 'includes/afr.php';      // IRS AFR table, fetched monthly.
+require_once PROM_PATH . 'includes/engine.php';   // Interest, schedules, what is due.
+require_once PROM_PATH . 'includes/document.php'; // The printable note and Schedule A.
+require_once PROM_PATH . 'includes/files.php';    // Signed copies, kept private.
+require_once PROM_PATH . 'includes/mail.php';     // Emails to the parties, reminders, statements.
+require_once PROM_PATH . 'includes/cron.php';     // Daily: AFR, reminders, statements.
 
 if ( is_admin() ) {
 	require_once PROM_PATH . 'admin/admin.php'; // Admin menu and screens.
 }
 
 register_activation_hook( __FILE__, 'prom_install' );
+register_deactivation_hook( __FILE__, 'prom_cron_clear' );
