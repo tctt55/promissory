@@ -478,18 +478,35 @@ class Prom_Ledger {
 	 *
 	 * @param string $until Y-m-d.
 	 */
-	public function run_to( $until ) {
+	public function run_to( $until, $hold_due = false ) {
 		if ( ! $this->day ) {
 			return;
 		}
+		$this->finish_day();
 		while ( $this->day < $until ) {
 			$this->day = gmdate( 'Y-m-d', strtotime( $this->day . ' +1 day' ) );
-			$this->one_day();
+			$this->one_day( $hold_due && $this->day >= $until );
 		}
 	}
 
-	/** The day in $this->day. */
-	protected function one_day() {
+	/** @var bool The last day ran without its due-date step (see run_to( $d, true )). */
+	protected $held = false;
+
+	/** Run the due-date step that run_to( $d, true ) held back. */
+	public function finish_day() {
+		if ( $this->held ) {
+			$this->held = false;
+			$this->due_step();
+		}
+	}
+
+	/**
+	 * The day in $this->day.
+	 *
+	 * @param bool $hold_due Leave the due-date step for finish_day() (so a
+	 *                       projected payment lands before interest compounds).
+	 */
+	protected function one_day( $hold_due = false ) {
 		$d = $this->day;
 		$y = substr( $d, 0, 4 );
 		$this->year( $y );
@@ -568,7 +585,16 @@ class Prom_Ledger {
 			);
 		}
 
-		// 4. Due dates and year end.
+		if ( $hold_due ) {
+			$this->held = true;
+			return;
+		}
+		$this->due_step();
+	}
+
+	/** 4. Due dates and year end, for the day in $this->day. */
+	protected function due_step() {
+		$d    = $this->day;
 		$owed = abs( $this->principal() ) > 0.004 || abs( $this->accrued ) > 0.004;
 		if ( isset( $this->due[ $d ] ) ) {
 			$this->snaps[ $d ] = $this->totals['interest'];
@@ -645,7 +671,7 @@ function prom_projection( $note, $ledger, $limit = 400 ) {
 		if ( $d <= $today ) {
 			continue;
 		}
-		$l->run_to( $d );
+		$l->run_to( $d, true ); // Stop before the due-date step, so the payment comes before any compounding.
 		$bal  = $l->principal();
 		$acc  = max( 0.0, round( $l->accrued, 2 ) );
 		$rest = ! empty( $pdates[ $d ]['rest'] );
@@ -664,6 +690,7 @@ function prom_projection( $note, $ledger, $limit = 400 ) {
 			continue;
 		}
 		$l->pay( $int + $prin, $int );
+		$l->finish_day();
 		$out[] = array(
 			'date'      => $d,
 			'interest'  => round( $int, 2 ),
